@@ -113,8 +113,11 @@ Outros comandos úteis:
 
 ```bash
 npm run build      # build de produção (gera www/)
-npm test           # testes unitários (Karma/Jasmine)
+npm test           # testes unitários (modo watch)
+npm run test:ci    # testes unitários headless (uma rodada) — 12 specs
 ```
+
+> Os testes cobrem o **`ImmunizationService`** (a regra de negócio central): classificação de cada dose (Aplicada/Na hora/Prevista/Atrasada), derivação da situação da criança e o cálculo de cobertura — incluindo os 4 cenários do desafio.
 
 > Na primeira execução o app **popula sozinho** os dados de demonstração (vacinas, calendário, campanhas e a família exemplo).
 
