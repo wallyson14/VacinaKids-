@@ -190,4 +190,3 @@ src/app/
 
 ---
 
-<p align="center">Feito com 💚 para o desafio da Cyrrus.</p>
