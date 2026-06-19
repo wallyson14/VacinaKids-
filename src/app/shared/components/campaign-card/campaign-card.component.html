@@ -1,0 +1,37 @@
+<article class="camp" [class]="'camp--' + (campaign.accent || 'green')">
+  <header class="camp__head">
+    <div class="camp__icon">
+      <ion-icon name="megaphone"></ion-icon>
+    </div>
+    <div class="camp__title">
+      <h3>{{ campaign.title }}</h3>
+      <span class="camp__period">
+        <ion-icon name="calendar-outline"></ion-icon>
+        {{ period }}
+      </span>
+    </div>
+    @if (active) {
+      <span class="camp__flag camp__flag--on">Ativa</span>
+    } @else {
+      <span class="camp__flag">Encerrada</span>
+    }
+  </header>
+
+  <p class="camp__summary">{{ campaign.summary }}</p>
+
+  <div class="camp__audience">
+    <ion-icon name="people"></ion-icon>
+    <span>{{ campaign.targetAudience }}</span>
+  </div>
+
+  @if (active && daysRemaining >= 0) {
+    <footer class="camp__footer">
+      <ion-icon name="time"></ion-icon>
+      @if (daysRemaining === 0) {
+        Último dia da campanha
+      } @else {
+        Faltam {{ daysRemaining }} dia(s) para encerrar
+      }
+    </footer>
+  }
+</article>

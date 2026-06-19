@@ -1,0 +1,83 @@
+.dose {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--vk-surface);
+  border-radius: 14px;
+  box-shadow: var(--vk-shadow-sm);
+  padding: 12px 12px 12px 10px;
+  overflow: hidden;
+
+  &__rail {
+    width: 5px;
+    align-self: stretch;
+    border-radius: 999px;
+    background: var(--ion-color-medium);
+
+    &--success { background: var(--ion-color-success); }
+    &--warning { background: var(--ion-color-warning); }
+    &--danger { background: var(--ion-color-danger); }
+    &--medium { background: var(--ion-color-medium); }
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__name {
+    font-weight: 700;
+    color: var(--vk-ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 0.8rem;
+    color: var(--vk-ink-soft);
+    flex-wrap: wrap;
+  }
+
+  &__dose {
+    font-weight: 600;
+    color: var(--vk-ink);
+  }
+
+  &__dot {
+    opacity: 0.5;
+  }
+
+  &__loc {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: var(--vk-ink-soft);
+
+    ion-icon {
+      font-size: 0.9rem;
+    }
+  }
+
+  &__action {
+    flex-shrink: 0;
+
+    ion-button {
+      --border-radius: 10px;
+      margin: 0;
+    }
+  }
+}

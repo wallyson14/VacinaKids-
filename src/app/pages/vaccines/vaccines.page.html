@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Vacinas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar vacina ou doença"
+      (ionInput)="onSearch($any($event.target).value)"
+      [debounce]="200"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="vk-container">
+    @if (vaccines$ | async; as vaccines) {
+      @if (vaccines.length) {
+        <div class="vk-grid">
+          @for (vaccine of vaccines; track vaccine.id) {
+            <a
+              class="vac ion-activatable"
+              [routerLink]="['/vacinas', vaccine.id]"
+            >
+              <ion-ripple-effect></ion-ripple-effect>
+              <div class="vac__icon">
+                <ion-icon name="medkit"></ion-icon>
+              </div>
+              <div class="vac__body">
+                <strong>{{ vaccine.name }}</strong>
+                <span class="vac__protect">{{ vaccine.protectionSummary }}</span>
+              </div>
+              <ion-icon class="vac__chevron" name="chevron-forward"></ion-icon>
+            </a>
+          }
+        </div>
+      } @else {
+        <vk-empty-state
+          icon="medkit-outline"
+          title="Nenhuma vacina encontrada"
+          message="Tente buscar por outro termo."
+        ></vk-empty-state>
+      }
+    }
+  </div>
+</ion-content>

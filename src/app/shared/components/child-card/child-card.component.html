@@ -1,0 +1,51 @@
+<a class="card ion-activatable" [routerLink]="['/criancas', child.id]">
+  <ion-ripple-effect></ion-ripple-effect>
+
+  <div class="card__head">
+    <div class="avatar" [style.background]="child.avatarColor || 'var(--vk-orange)'">
+      {{ child.initials }}
+    </div>
+    <div class="card__id">
+      <strong>{{ child.name }}</strong>
+      <span class="card__age">{{ child.formattedAge() }}</span>
+    </div>
+    <ion-icon class="card__chevron" name="chevron-forward"></ion-icon>
+  </div>
+
+  <div class="card__body">
+    <vk-progress-ring [value]="summary.coverage" caption="cobertura"></vk-progress-ring>
+
+    <div class="card__stats">
+      <vk-status-badge
+        [label]="statusMeta[summary.status].label"
+        [icon]="statusMeta[summary.status].icon"
+        [color]="$any(statusMeta[summary.status].color)"
+      ></vk-status-badge>
+
+      <ul class="metrics">
+        <li>
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span><strong>{{ summary.appliedCount }}</strong> aplicadas</span>
+        </li>
+        @if (summary.overdue.length > 0) {
+          <li>
+            <ion-icon name="alert-circle" color="danger"></ion-icon>
+            <span><strong>{{ summary.overdue.length }}</strong> atrasada(s)</span>
+          </li>
+        }
+        @if (summary.due.length > 0) {
+          <li>
+            <ion-icon name="time" color="warning"></ion-icon>
+            <span><strong>{{ summary.due.length }}</strong> na hora</span>
+          </li>
+        }
+        @if (summary.overdue.length === 0 && summary.due.length === 0) {
+          <li>
+            <ion-icon name="calendar-outline" color="medium"></ion-icon>
+            <span><strong>{{ summary.upcoming.length }}</strong> previstas</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</a>

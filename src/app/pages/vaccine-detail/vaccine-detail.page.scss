@@ -1,0 +1,101 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 16px;
+
+  &__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: var(--vk-primary-tint);
+    color: var(--ion-color-primary-shade);
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--vk-ink);
+    line-height: 1.2;
+  }
+
+  &__route {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: var(--vk-ink-soft);
+
+    ion-icon { font-size: 0.95rem; }
+  }
+}
+
+.desc {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--vk-ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: rgba(171, 194, 112, 0.18);
+  color: #5e7032;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.doses {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dose-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--vk-surface);
+  border-radius: 12px;
+  box-shadow: var(--vk-shadow-sm);
+  padding: 12px 16px;
+
+  &__age {
+    min-width: 92px;
+    font-weight: 700;
+    color: var(--ion-color-primary-shade);
+    font-size: 0.9rem;
+  }
+
+  &__label {
+    color: var(--vk-ink);
+  }
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  background: rgba(254, 200, 104, 0.22);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.88rem;
+  color: #8a6a1f;
+
+  ion-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+}

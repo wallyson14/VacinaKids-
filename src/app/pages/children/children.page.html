@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Minhas crianças</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/criancas/nova" aria-label="Adicionar criança">
+        <ion-icon slot="icon-only" name="add-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="vk-container">
+    <!-- Saudação + indicadores agregados da família -->
+    @if (stats$ | async; as stats) {
+      <section class="hero">
+        <div class="hero__text">
+          <h1>Olá! 👋</h1>
+          <p>Acompanhe a jornada de vacinação dos seus filhos.</p>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <strong>{{ stats.childrenCount }}</strong>
+            <span>crianças</span>
+          </div>
+          <div class="stat" [class.stat--alert]="stats.overdueDoses > 0">
+            <strong>{{ stats.overdueDoses }}</strong>
+            <span>atrasadas</span>
+          </div>
+          <div class="stat" [class.stat--warn]="stats.pendingDoses > 0">
+            <strong>{{ stats.pendingDoses }}</strong>
+            <span>pendências</span>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (overviews$ | async; as overviews) {
+      @if (overviews.length > 0) {
+        <div class="vk-grid">
+          @for (overview of overviews; track overview.child.id) {
+            <vk-child-card [overview]="overview"></vk-child-card>
+          }
+        </div>
+      } @else {
+        <vk-empty-state
+          icon="people-outline"
+          title="Nenhuma criança cadastrada"
+          message="Cadastre seu primeiro filho para começar a acompanhar a carteira de vacinação."
+        >
+          <ion-button routerLink="/criancas/nova" class="ion-margin-top">
+            <ion-icon slot="start" name="add"></ion-icon>
+            Cadastrar criança
+          </ion-button>
+        </vk-empty-state>
+      }
+    }
+
+    <!-- Atalho de campanhas ativas -->
+    @if (activeCampaigns$ | async; as campaigns) {
+      @if (campaigns.length > 0) {
+        <div class="vk-section-title">
+          <ion-icon name="megaphone"></ion-icon>
+          Campanhas ativas
+          <a class="see-all" routerLink="/campanhas">ver todas</a>
+        </div>
+        <div class="vk-grid">
+          @for (campaign of campaigns; track campaign.id) {
+            <vk-campaign-card [campaign]="campaign"></vk-campaign-card>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/criancas/nova" aria-label="Adicionar criança">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

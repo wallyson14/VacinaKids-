@@ -1,0 +1,106 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/criancas" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar criança' : 'Nova criança' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="vk-container">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+      <div class="vk-card">
+        <ion-item lines="full">
+          <ion-input
+            label="Nome completo *"
+            labelPlacement="stacked"
+            formControlName="name"
+            placeholder="Ex.: Helena Souza"
+            autocapitalize="words"
+          ></ion-input>
+        </ion-item>
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <p class="error">Informe um nome válido.</p>
+        }
+
+        <ion-item lines="full">
+          <ion-input
+            type="date"
+            label="Data de nascimento *"
+            labelPlacement="stacked"
+            formControlName="birthDate"
+            [max]="maxDate"
+          ></ion-input>
+        </ion-item>
+        @if (form.controls.birthDate.touched && form.controls.birthDate.invalid) {
+          <p class="error">Informe a data de nascimento.</p>
+        }
+
+        <ion-item lines="full">
+          <ion-select
+            label="Sexo"
+            labelPlacement="stacked"
+            formControlName="sex"
+            interface="popover"
+          >
+            <ion-select-option [value]="sexes.Female">Feminino</ion-select-option>
+            <ion-select-option [value]="sexes.Male">Masculino</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-input
+            label="Responsável"
+            labelPlacement="stacked"
+            formControlName="guardianName"
+            placeholder="Ex.: Ana Souza"
+            autocapitalize="words"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-textarea
+            label="Observações"
+            labelPlacement="stacked"
+            formControlName="notes"
+            placeholder="Alergias, condições de saúde, etc."
+            [autoGrow]="true"
+            rows="2"
+          ></ion-textarea>
+        </ion-item>
+      </div>
+
+      <!-- Seletor de cor do avatar -->
+      <div class="vk-card swatches">
+        <span class="swatches__label">Cor do avatar</span>
+        <div class="swatches__row">
+          @for (color of colors; track color) {
+            <button
+              type="button"
+              class="swatch"
+              [style.background]="color"
+              [class.swatch--active]="form.controls.avatarColor.value === color"
+              (click)="pickColor(color)"
+              [attr.aria-label]="'Cor ' + color"
+            >
+              @if (form.controls.avatarColor.value === color) {
+                <ion-icon name="checkmark-circle"></ion-icon>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        class="submit"
+        [disabled]="saving()"
+      >
+        <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+        {{ isEditing ? 'Salvar alterações' : 'Cadastrar criança' }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Campanhas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="vk-container">
+    @if (active$ | async; as active) {
+      @if (active.length) {
+        <div class="vk-section-title">
+          <ion-icon name="megaphone" color="primary"></ion-icon>
+          Campanhas ativas
+        </div>
+        <div class="vk-grid">
+          @for (campaign of active; track campaign.id) {
+            <vk-campaign-card [campaign]="campaign"></vk-campaign-card>
+          }
+        </div>
+      } @else {
+        <vk-empty-state
+          icon="megaphone-outline"
+          title="Nenhuma campanha ativa"
+          message="Quando houver campanhas em andamento, elas aparecerão aqui."
+        ></vk-empty-state>
+      }
+    }
+
+    @if (past$ | async; as past) {
+      @if (past.length) {
+        <div class="vk-section-title">Encerradas</div>
+        <div class="vk-grid">
+          @for (campaign of past; track campaign.id) {
+            <vk-campaign-card [campaign]="campaign"></vk-campaign-card>
+          }
+        </div>
+      }
+    }
+  </div>
+</ion-content>

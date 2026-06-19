@@ -1,0 +1,104 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* Dark mode desativado: o app usa uma identidade visual quente fixa
+   baseada na paleta obrigatória do desafio. */
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* Fonte arredondada e amigável (carregada no index.html) */
+
+/* ----------------------------------------------------------------
+ *  Utilitários globais de layout / design system
+ * ---------------------------------------------------------------- */
+
+/* Limita a largura do conteúdo em telas grandes (desktop) e centraliza */
+.vk-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+ion-content {
+  --background: var(--vk-bg);
+}
+
+/* Toolbar com leve separação */
+ion-header ion-toolbar {
+  --border-color: rgba(71, 60, 51, 0.08);
+}
+
+ion-title {
+  font-weight: 700;
+}
+
+/* Cartão padrão reutilizado pelos componentes */
+.vk-card {
+  background: var(--vk-surface);
+  border-radius: var(--vk-radius);
+  box-shadow: var(--vk-shadow-sm);
+  padding: 16px;
+}
+
+/* Grid responsivo de cartões: 1 coluna no mobile, 2+ no tablet/desktop */
+.vk-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.vk-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--vk-ink);
+  margin: 22px 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vk-muted {
+  color: var(--vk-ink-soft);
+}
+
+ion-fab-button {
+  --box-shadow: 0 8px 20px rgba(171, 194, 112, 0.5);
+}

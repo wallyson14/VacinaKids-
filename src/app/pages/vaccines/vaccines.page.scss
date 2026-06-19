@@ -1,0 +1,56 @@
+.vac {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--vk-surface);
+  border-radius: var(--vk-radius);
+  box-shadow: var(--vk-shadow-sm);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--vk-shadow);
+  }
+
+  &__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--vk-primary-tint);
+    color: var(--ion-color-primary-shade);
+    font-size: 22px;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      color: var(--vk-ink);
+      font-size: 0.98rem;
+    }
+  }
+
+  &__protect {
+    font-size: 0.8rem;
+    color: var(--vk-ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__chevron {
+    color: var(--vk-ink-soft);
+    flex-shrink: 0;
+  }
+}

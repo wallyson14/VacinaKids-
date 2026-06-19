@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/vacinas" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes da vacina</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="vk-container">
+    @if (detail$ | async; as detail) {
+      @if (detail.vaccine; as vaccine) {
+        <section class="head">
+          <div class="head__icon">
+            <ion-icon name="medkit"></ion-icon>
+          </div>
+          <div>
+            <h1>{{ vaccine.name }}</h1>
+            @if (vaccine.route) {
+              <span class="head__route">
+                <ion-icon name="pulse-outline"></ion-icon>
+                {{ vaccine.route }}
+              </span>
+            }
+          </div>
+        </section>
+
+        <div class="vk-card">
+          <p class="desc">{{ vaccine.description }}</p>
+        </div>
+
+        <div class="vk-section-title">
+          <ion-icon name="shield-checkmark" color="primary"></ion-icon>
+          Protege contra
+        </div>
+        <div class="chips">
+          @for (disease of vaccine.protectsAgainst; track disease) {
+            <span class="chip">{{ disease }}</span>
+          }
+        </div>
+
+        <div class="vk-section-title">
+          <ion-icon name="calendar-outline" color="primary"></ion-icon>
+          Doses no calendário
+        </div>
+        @if (detail.entries.length) {
+          <div class="doses">
+            @for (entry of detail.entries; track entry.id) {
+              <div class="dose-row">
+                <div class="dose-row__age">{{ ageLabel(entry.recommendedAgeMonths) }}</div>
+                <div class="dose-row__label">{{ entry.doseLabel }}</div>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="vk-muted">Sem doses cadastradas no calendário.</p>
+        }
+
+        @if (vaccine.notes) {
+          <div class="note">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            <span>{{ vaccine.notes }}</span>
+          </div>
+        }
+      } @else {
+        <vk-empty-state
+          icon="medkit-outline"
+          title="Vacina não encontrada"
+        ></vk-empty-state>
+      }
+    }
+  </div>
+</ion-content>

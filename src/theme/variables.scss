@@ -1,0 +1,102 @@
+// =============================================================
+//  Tema VacinaKids — paleta obrigatória do desafio
+//  Verde   #ABC270   |  Amarelo #FEC868
+//  Laranja #FDA769   |  Marrom  #473C33
+// =============================================================
+
+:root {
+  // ---- Tokens próprios da aplicação ----
+  --vk-green: #abc270;
+  --vk-yellow: #fec868;
+  --vk-orange: #fda769;
+  --vk-brown: #473c33;
+
+  --vk-ink: #473c33; // texto principal
+  --vk-ink-soft: #8a8078; // texto secundário (marrom dessaturado)
+  --vk-surface: #fffaf3; // fundo de cartões/menus (creme quente)
+  --vk-bg: #f6f1e8; // fundo geral
+  --vk-primary-tint: rgba(171, 194, 112, 0.16);
+  --vk-radius: 18px;
+  --vk-shadow: 0 10px 30px rgba(71, 60, 51, 0.08);
+  --vk-shadow-sm: 0 4px 14px rgba(71, 60, 51, 0.07);
+
+  // ---- Primary (verde) ----
+  --ion-color-primary: #abc270;
+  --ion-color-primary-rgb: 171, 194, 112;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #8fa85a;
+  --ion-color-primary-tint: #b6ca83;
+
+  // ---- Secondary (amarelo) ----
+  --ion-color-secondary: #fec868;
+  --ion-color-secondary-rgb: 254, 200, 104;
+  --ion-color-secondary-contrast: #473c33;
+  --ion-color-secondary-contrast-rgb: 71, 60, 51;
+  --ion-color-secondary-shade: #e0b05c;
+  --ion-color-secondary-tint: #fece77;
+
+  // ---- Tertiary (laranja) ----
+  --ion-color-tertiary: #fda769;
+  --ion-color-tertiary-rgb: 253, 167, 105;
+  --ion-color-tertiary-contrast: #473c33;
+  --ion-color-tertiary-contrast-rgb: 71, 60, 51;
+  --ion-color-tertiary-shade: #df935c;
+  --ion-color-tertiary-tint: #fdb078;
+
+  // ---- Success = verde (vacina aplicada / em dia) ----
+  --ion-color-success: #abc270;
+  --ion-color-success-rgb: 171, 194, 112;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #8fa85a;
+  --ion-color-success-tint: #b6ca83;
+
+  // ---- Warning = amarelo (atenção / na hora) ----
+  --ion-color-warning: #fec868;
+  --ion-color-warning-rgb: 254, 200, 104;
+  --ion-color-warning-contrast: #473c33;
+  --ion-color-warning-contrast-rgb: 71, 60, 51;
+  --ion-color-warning-shade: #e0b05c;
+  --ion-color-warning-tint: #fece77;
+
+  // ---- Danger = laranja (pendência / atrasada) ----
+  --ion-color-danger: #fda769;
+  --ion-color-danger-rgb: 253, 167, 105;
+  --ion-color-danger-contrast: #473c33;
+  --ion-color-danger-contrast-rgb: 71, 60, 51;
+  --ion-color-danger-shade: #df935c;
+  --ion-color-danger-tint: #fdb078;
+
+  // ---- Tons neutros baseados no marrom ----
+  --ion-color-dark: #473c33;
+  --ion-color-dark-rgb: 71, 60, 51;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #3e342c;
+  --ion-color-dark-tint: #594f47;
+
+  --ion-color-medium: #9a8f84;
+  --ion-color-medium-rgb: 154, 143, 132;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #887e74;
+  --ion-color-medium-tint: #a49a90;
+
+  --ion-color-light: #f6f1e8;
+  --ion-color-light-rgb: 246, 241, 232;
+  --ion-color-light-contrast: #473c33;
+  --ion-color-light-contrast-rgb: 71, 60, 51;
+  --ion-color-light-shade: #d8d4cc;
+  --ion-color-light-tint: #f7f2ea;
+
+  // ---- Aplicação dos tokens ao tema Ionic ----
+  --ion-background-color: #f6f1e8;
+  --ion-background-color-rgb: 246, 241, 232;
+  --ion-text-color: #473c33;
+  --ion-text-color-rgb: 71, 60, 51;
+  --ion-toolbar-background: #fffaf3;
+  --ion-item-background: #fffaf3;
+  --ion-card-background: #fffaf3;
+  --ion-font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

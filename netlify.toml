@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "www"
+
+# Redireciona todas as rotas para o index.html (SPA)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

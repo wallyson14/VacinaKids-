@@ -1,0 +1,56 @@
+<div class="dose" [class.dose--overdue]="dose.isOverdue">
+  <div class="dose__rail" [class]="'dose__rail--' + statusMeta.color"></div>
+
+  <div class="dose__main">
+    <div class="dose__top">
+      <a class="dose__name" [routerLink]="['/vacinas', dose.vaccine.id]">
+        {{ dose.vaccine.name }}
+      </a>
+      <vk-status-badge
+        size="sm"
+        [label]="statusMeta.label"
+        [icon]="statusMeta.icon"
+        [color]="$any(statusMeta.color)"
+      ></vk-status-badge>
+    </div>
+
+    <div class="dose__meta">
+      <span class="dose__dose">{{ dose.entry.doseLabel }}</span>
+      <span class="dose__dot">•</span>
+      <span class="dose__date">{{ dateLabel }}</span>
+    </div>
+
+    @if (dose.record?.location) {
+      <div class="dose__loc">
+        <ion-icon name="location-outline"></ion-icon>
+        {{ dose.record?.location }}
+      </div>
+    }
+  </div>
+
+  @if (actionable) {
+    <div class="dose__action">
+      @if (dose.isApplied) {
+        <ion-button
+          fill="clear"
+          size="small"
+          color="medium"
+          (click)="undo.emit(dose)"
+          aria-label="Desfazer registro"
+        >
+          <ion-icon slot="icon-only" name="close-circle"></ion-icon>
+        </ion-button>
+      } @else {
+        <ion-button
+          fill="solid"
+          size="small"
+          color="primary"
+          (click)="apply.emit(dose)"
+        >
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          Registrar
+        </ion-button>
+      }
+    </div>
+  }
+</div>

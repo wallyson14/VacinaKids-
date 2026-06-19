@@ -1,0 +1,65 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.vk-card {
+  padding: 4px 8px;
+}
+
+ion-item {
+  --background: transparent;
+  --padding-start: 8px;
+}
+
+.error {
+  color: #a85a23;
+  font-size: 0.78rem;
+  margin: 2px 0 6px 14px;
+}
+
+.swatches {
+  padding: 16px;
+
+  &__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--vk-ink);
+  }
+
+  &__row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+.swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.2rem;
+  transition: transform 0.15s ease;
+  box-shadow: var(--vk-shadow-sm);
+
+  &--active {
+    border-color: var(--vk-brown);
+    transform: scale(1.08);
+  }
+}
+
+.submit {
+  --border-radius: 14px;
+  margin-top: 4px;
+  font-weight: 700;
+}

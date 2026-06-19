@@ -1,0 +1,220 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/criancas" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Situação vacinal</ion-title>
+    <ion-buttons slot="end">
+      @if (overview$ | async; as ov) {
+        <ion-button [routerLink]="['/criancas', childId, 'editar']" aria-label="Editar">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button color="danger" (click)="confirmDelete()" aria-label="Remover">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (overview$ | async; as ov) {
+    <div class="vk-container">
+      <!-- Cabeçalho da criança -->
+      <section class="profile">
+        <div class="profile__main">
+          <div
+            class="avatar"
+            [style.background]="ov.child.avatarColor || 'var(--vk-orange)'"
+          >
+            {{ ov.child.initials }}
+          </div>
+          <div class="profile__info">
+            <h1>{{ ov.child.name }}</h1>
+            <p class="profile__age">{{ ov.child.formattedAge() }}</p>
+            <p class="profile__birth">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ ov.child.birthDate | date: 'dd/MM/yyyy' }}
+            </p>
+            @if (ov.child.guardianName) {
+              <p class="profile__guardian">
+                <ion-icon name="heart-outline"></ion-icon>
+                Responsável: {{ ov.child.guardianName }}
+              </p>
+            }
+            <vk-status-badge
+              [label]="statusMeta[ov.summary.status].label"
+              [icon]="statusMeta[ov.summary.status].icon"
+              [color]="$any(statusMeta[ov.summary.status].color)"
+            ></vk-status-badge>
+          </div>
+        </div>
+        <div class="profile__ring">
+          <vk-progress-ring
+            [value]="ov.summary.coverage"
+            [size]="104"
+            caption="cobertura"
+          ></vk-progress-ring>
+        </div>
+      </section>
+
+      <!-- Faixa de alerta para pendências atrasadas (cenário 2) -->
+      @if (ov.summary.overdue.length > 0) {
+        <div class="alert-bar">
+          <ion-icon name="alert-circle"></ion-icon>
+          <span>
+            <strong>{{ ov.summary.overdue.length }}</strong> dose(s) em atraso
+            precisam de atenção.
+          </span>
+        </div>
+      }
+
+      <!-- Resumo numérico -->
+      <div class="quick">
+        <div class="quick__item">
+          <strong>{{ ov.summary.appliedCount }}</strong>
+          <span>Aplicadas</span>
+        </div>
+        <div class="quick__item quick__item--warn">
+          <strong>{{ ov.summary.due.length }}</strong>
+          <span>Na hora</span>
+        </div>
+        <div class="quick__item quick__item--alert">
+          <strong>{{ ov.summary.overdue.length }}</strong>
+          <span>Atrasadas</span>
+        </div>
+        <div class="quick__item quick__item--soft">
+          <strong>{{ ov.summary.upcoming.length }}</strong>
+          <span>Previstas</span>
+        </div>
+      </div>
+
+      <!-- Segmento de navegação -->
+      <ion-segment
+        [value]="segment()"
+        (ionChange)="setSegment($any($event.detail.value))"
+        scrollable
+      >
+        <ion-segment-button value="pendentes">
+          <ion-label>Pendências</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="historico">
+          <ion-label>Histórico</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="calendario">
+          <ion-label>Calendário</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <!-- PENDÊNCIAS: atrasadas primeiro, depois "na hora" e previstas -->
+      @if (segment() === 'pendentes') {
+        @if (ov.summary.overdue.length || ov.summary.due.length) {
+          @if (ov.summary.overdue.length) {
+            <div class="vk-section-title">Atrasadas</div>
+            <div class="list">
+              @for (dose of ov.summary.overdue; track dose.entry.id) {
+                <vk-dose-item
+                  [dose]="dose"
+                  (apply)="onApply($event)"
+                  (undo)="onUndo($event)"
+                ></vk-dose-item>
+              }
+            </div>
+          }
+          @if (ov.summary.due.length) {
+            <div class="vk-section-title">Na hora</div>
+            <div class="list">
+              @for (dose of ov.summary.due; track dose.entry.id) {
+                <vk-dose-item
+                  [dose]="dose"
+                  (apply)="onApply($event)"
+                  (undo)="onUndo($event)"
+                ></vk-dose-item>
+              }
+            </div>
+          }
+        } @else {
+          <vk-empty-state
+            icon="shield-checkmark"
+            title="Tudo em dia! 🎉"
+            message="Não há doses atrasadas ou pendentes para esta criança no momento."
+          ></vk-empty-state>
+        }
+
+        @if (ov.summary.upcoming.length) {
+          <div class="vk-section-title">Próximas previstas</div>
+          <div class="list">
+            @for (dose of ov.summary.upcoming; track dose.entry.id) {
+              <vk-dose-item
+                [dose]="dose"
+                (apply)="onApply($event)"
+                (undo)="onUndo($event)"
+              ></vk-dose-item>
+            }
+          </div>
+        }
+      }
+
+      <!-- HISTÓRICO: doses já aplicadas -->
+      @if (segment() === 'historico') {
+        @if (ov.summary.applied.length) {
+          <div class="list">
+            @for (dose of ov.summary.applied; track dose.entry.id) {
+              <vk-dose-item
+                [dose]="dose"
+                (apply)="onApply($event)"
+                (undo)="onUndo($event)"
+              ></vk-dose-item>
+            }
+          </div>
+        } @else {
+          <vk-empty-state
+            icon="time"
+            title="Sem registros ainda"
+            message="As doses aplicadas aparecerão aqui."
+          ></vk-empty-state>
+        }
+      }
+
+      <!-- CALENDÁRIO: todas as doses previstas para a idade -->
+      @if (segment() === 'calendario') {
+        <div class="list">
+          @for (dose of ov.summary.doses; track dose.entry.id) {
+            <vk-dose-item
+              [dose]="dose"
+              (apply)="onApply($event)"
+              (undo)="onUndo($event)"
+            ></vk-dose-item>
+          }
+        </div>
+      }
+
+      <!-- Campanhas pertinentes -->
+      @if (campaigns$ | async; as campaigns) {
+        @if (campaigns.length) {
+          <div class="vk-section-title">
+            <ion-icon name="megaphone"></ion-icon>
+            Campanhas que podem te interessar
+          </div>
+          <div class="vk-grid">
+            @for (campaign of campaigns; track campaign.id) {
+              <vk-campaign-card [campaign]="campaign"></vk-campaign-card>
+            }
+          </div>
+        }
+      }
+    </div>
+  } @else {
+    <div class="vk-container">
+      <vk-empty-state
+        icon="people-outline"
+        title="Criança não encontrada"
+        message="Talvez ela tenha sido removida."
+      >
+        <ion-button routerLink="/criancas" class="ion-margin-top">
+          Voltar para a lista
+        </ion-button>
+      </vk-empty-state>
+    </div>
+  }
+</ion-content>
